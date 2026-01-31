@@ -1,0 +1,58 @@
+// index.js
+const express = require('express');
+const http = require('http');
+const { Server } = require('socket.io');
+const bodyParser = require('body-parser');
+const cors = require('cors');
+
+const app = express();
+const server = http.createServer(app);
+const io = new Server(server, {
+  cors: { origin: '*' }
+});
+
+const PORT = process.env.PORT || 3000;
+
+// Middleware
+app.use(cors());
+app.use(bodyParser.json());
+
+// Basic GET route
+app.get('/', (req, res) => {
+  res.send({ message: 'Two-way API with WebSockets alive!' });
+});
+
+// POST route for standard API requests
+app.post('/message', (req, res) => {
+  const { userMessage } = req.body;
+  console.log('POST received:', userMessage);
+
+  // Example: process and broadcast to all connected sockets
+  const serverResponse = `Server got your message: 
+"${userMessage}"`;
+  io.emit('server-message', serverResponse);
+
+  res.json({ serverResponse });
+});
+
+// WebSocket connection
+io.on('connection', (socket) => {
+  console.log('A user connected:', socket.id);
+const path = 
+require('path');
+app.get('/client', (req, 
+res) => {
+  
+res.sendFile(path.join(__dirn});
+
+  // Listen for messages from front-end
+  socket.on('client-message', (msg) => {
+    console.log('Socket received:', msg);
+
+    // Broadcast to all clients
+    const response = `Serverlive reply: "${msg}"`;
+    io.emit('server-me, response);
+  });
+
+  socket.on('disconnect', () => {
+    console.log('User disconnected:', socket.i

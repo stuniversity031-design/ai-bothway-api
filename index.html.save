@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Two-Way API Live</title>
+<script src="/socket.io/socket.io.js"></script>
+<script src="./client.js"></script>
+</body>
+</html>
+
+
+    
+integrity="sha384-5jFzI1G0Xj59RPLHFOzH8U7UXNSvVWhh+6zH+ZUzF1EqvFJ0LZsdAxrL9aZ1FfqH"
+    crossorigin="anonymous"></script>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    input { width: 80%; padding: 10px; font-size: 16px; }
+    pre { background: #f4f4f4; padding: 10px; height: 300px; 
+overflow-y: scroll; }
+  </style>
+</head>
+<body>
+  <h1>Two-Way API Live</h1>
+
+  <input id="messageInput" placeholder="Type a message" />
+  <button id="sendBtn">Send</button>
+
+  <h3>Responses:</h3>
+  <pre id="responseOutput"></pre>
+
+  <script>
+    const socket = 
+io('https://pollable-charli-nonpurposively.ngrok-free.dev');
+
+    const input = document.getElementById('messageInput');
+    const output = document.getElementById('responseOutput');
+    const sendBtn = document.getElementById('sendBtn');
+
+    // RECEIVE from server
+    socket.on('server-message', (msg) => {
+      output.textContent += msg + '\n';
+    });
+
+    // SEND to server
+    sendBtn.addEventListener('click', () => {
+      if (!input.value.trim()) return;
+      socket.emit('client-message', input.value);
+      input.value = '';
+    });
+
+    // ENTER key support
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') sendBtn.click();
+    });
+  </script>
+</body>
+

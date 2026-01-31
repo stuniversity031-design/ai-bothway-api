@@ -1,0 +1,30 @@
+document.addEventListener('DOMContentLoaded', 
+() => {
+
+  const input = 
+document.getElementById('messageInput');
+  const button = 
+document.getElementById('sendBtn');
+  const output = 
+document.getElementById('response');
+
+  const socket = io();
+
+  socket.on('server-message', 
+(msg) => {
+    output.textContent += msg 
++ '\n';
+  });
+
+  
+button.addEventListener('click', 
+() => {
+    if (!input.value) return;
+    
+socket.emit('client-message', 
+input.value);
+    input.value = '';
+  });
+
+});
+

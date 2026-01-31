@@ -1,0 +1,9 @@
+<div id="chat-box"></div>
+<div class="icons">
+    <img src="{{ url_for('static', filename='images/computer.png') }}" 
+alt="Computer">
+    <img src="{{ url_for('static', filename='images/money.png') }}" 
+alt="Money">
+    <img src="{{ url_for('static', filename='images/ai.png') }}" alt="AI">
+</div>
+
